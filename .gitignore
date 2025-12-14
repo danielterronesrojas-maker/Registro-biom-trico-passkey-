@@ -1,0 +1,68 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Entornos virtuales
+.venv/
+venv/
+ENV/
+env/
+
+# Variables de entorno
+.env
+.env.local
+.env.*.local
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Base de datos
+*.db
+*.sqlite
+*.sqlite3
+
+# Node (para el frontend)
+node_modules/
+.next/
+out/
+build/
+dist/
+
+# Frontend específico
+frontend/.next/
+frontend/node_modules/
+frontend/out/
+frontend/build/
+
+# Archivos temporales
+*.tmp
+*.temp
