@@ -59,7 +59,8 @@ const RegisterPasskeyPage: React.FC= () => {
                 if (err?.name=== 'NotAllowedError') {
                 setError('Operación cancelada o no permitida por el navegador/dispositivo (el usuario canceló o el dispositivo no soporta WebAuthn).');
             } else {
-                setError(err?.message ?? 'Ocurrió un error durante el registro de la passkey.');
+                const serverError = err?.response?.data?.detail;
+                setError(serverError ?? err?.message ?? 'Ocurrió un error desconocido.');
             }
             setStatus(null);
         }
