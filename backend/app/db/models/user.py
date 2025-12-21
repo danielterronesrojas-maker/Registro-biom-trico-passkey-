@@ -6,12 +6,12 @@ from typing import List, TYPE_CHECKING
 from sqlalchemy import Boolean, String, DateTime, func
 
 if TYPE_CHECKING:
-    from .qr_token import QRToken
+    from .qr_token import QrToken
 
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.db.models.webauthn_credential import WebAuthnCredential
-from app.db.models.qr_token import QRToken
+from app.db.models.qr_token import QrToken
 from app.db.models.audit_log import AuditLog
 
 from app.db.base import Base
@@ -35,8 +35,8 @@ class User(Base):
         "WebAuthnCredential", back_populates="user", cascade="all, delete-orphan"
     )
 
-    qr_tokens: Mapped[List[QRToken]] = relationship(
-        "QRToken", back_populates="user", cascade="all, delete-orphan"
+    qr_tokens: Mapped[List[QrToken]] = relationship(
+        "QrToken", back_populates="user", cascade="all, delete-orphan"
     )
 
     audit_logs: Mapped[List[AuditLog]] = relationship(

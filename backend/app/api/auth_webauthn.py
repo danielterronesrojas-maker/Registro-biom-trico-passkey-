@@ -7,6 +7,8 @@ from fastapi import APIRouter, Depends, HTTPException, status, Request
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from datetime import datetime, timezone
+
 from webauthn import (
     generate_registration_options,
     generate_authentication_options,
@@ -197,14 +199,15 @@ async def verify_registration(
         user_id = user.id,
         credential_id = credential_id_b64,
         public_key = public_key_b64,
-        sign_count = sign_count
+        sign_count = sign_count,
+        last_used_at = datetime.now(timezone.utc)
     )
     db.add(new_cred)
 
     log = AuditLog(
         user_id=user.id,
         action="webauthn_registration_success",
-        deteails = f"Credential ID: {credential_id_b64}",
+        details = f"Credential ID: {credential_id_b64}",
         ip_address=request.client.host if request.client else None,
     )
     db.add(log)
@@ -212,7 +215,7 @@ async def verify_registration(
     db.refresh(new_cred)
 
     return {
-        "verifyed": True,
+        "verified": True,
         "credential_id": new_cred.credential_id
     }
 

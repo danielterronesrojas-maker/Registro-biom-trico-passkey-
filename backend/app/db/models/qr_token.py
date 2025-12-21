@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
 from app.db.base import Base
 
-class QRToken(Base):
+class QrToken(Base):
     __tablename__ = "qr_tokens"
 
     id: Mapped[uuid.UUID] = mapped_column(
